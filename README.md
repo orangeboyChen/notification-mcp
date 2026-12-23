@@ -165,6 +165,12 @@ Run checks before committing:
 make check
 ```
 
+## Release
+
+Open **Actions → Release → Run workflow** on the default branch. Enter a version such as `v1.2.3`, or leave it blank and select a patch, minor, or major bump. Automatic bumps use the highest stable Git tag and default to patch. Use an explicit version such as `v1.2.3-rc.1` to publish a prerelease.
+
+After Go checks and native AMD64 and ARM64 image smoke tests pass, the workflow publishes a multi-architecture GHCR image and creates the GitHub release with generated notes. The image uses the version without the leading `v` and a commit SHA tag. Stable releases also update the major-minor and `latest` tags.
+
 ## License
 
 MIT
