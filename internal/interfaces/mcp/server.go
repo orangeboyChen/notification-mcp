@@ -64,7 +64,32 @@ func (s *Server) registerTools() {
 			mcp.Description("Optional message title/subject"),
 		),
 		mcp.WithObject("metadata",
-			mcp.Description("Optional metadata key-value pairs (e.g., {\"format\": \"html\"})"),
+			mcp.Description("Optional channel-specific options for email and Bark"),
+			mcp.Properties(map[string]any{
+				// Email
+				"format":    map[string]any{"type": "string", "description": "Set to html to send an HTML email"},
+				"from_name": map[string]any{"type": "string", "description": "Override the email sender display name"},
+				// Bark
+				"subtitle":   map[string]any{"type": "string"},
+				"markdown":   map[string]any{"type": "string", "description": "Markdown content for the Bark push"},
+				"level":      map[string]any{"type": "string"},
+				"volume":     map[string]any{"type": "number"},
+				"badge":      map[string]any{"type": "integer"},
+				"call":       map[string]any{"type": "string", "description": "Set to 1 to repeat the Bark ringtone"},
+				"autoCopy":   map[string]any{"type": "string", "description": "Set to 1 to copy the Bark push content automatically"},
+				"copy":       map[string]any{"type": "string"},
+				"sound":      map[string]any{"type": "string"},
+				"icon":       map[string]any{"type": "string"},
+				"image":      map[string]any{"type": "string"},
+				"group":      map[string]any{"type": "string"},
+				"ciphertext": map[string]any{"type": "string"},
+				"isArchive":  map[string]any{"type": "integer"},
+				"ttl":        map[string]any{"type": "integer", "description": "Bark archive retention time in seconds"},
+				"url":        map[string]any{"type": "string"},
+				"action":     map[string]any{"type": "string"},
+				"id":         map[string]any{"type": "string"},
+				"delete":     map[string]any{"type": "string", "description": "Set to 1 with id to delete a Bark push"},
+			}),
 		),
 	)
 
